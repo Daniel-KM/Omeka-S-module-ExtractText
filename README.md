@@ -48,6 +48,11 @@ Used to extract text from PDF files. Requires [pdftotext](https://linux.die.net/
 
 Used to extract text from image files (OCR). Requires [tesseract](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html).
 
+### xml
+
+Used to extract some xml from XML files. No requirements on most servers, else
+install the php extensions "xml" and "xmlreader".
+
 ## Supported file formats:
 
 - DOC (application/msword)
