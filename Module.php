@@ -55,6 +55,32 @@ class Module extends AbstractModule
                 ]
             );
         }
+
+        $this->allowSubtitles($services);
+    }
+
+    public function upgrade($oldVersion, $newVersion, ServiceLocatorInterface $services)
+    {
+        if (version_compare($oldVersion, '2.2.0', '<')) {
+            $this->allowSubtitles($services);
+        }
+    }
+
+    /**
+     * Allow to store the subtitles, that are not allowed by default.
+     */
+    protected function allowSubtitles(ServiceLocatorInterface $services)
+    {
+        $settings = $services->get('Omeka\Settings');
+        $allowed = [
+            'media_type_whitelist' => ['application/x-subrip', 'text/vtt'],
+            'extension_whitelist' => ['srt', 'vtt'],
+        ];
+        foreach ($allowed as $key => $values) {
+            $whitelist = array_values(array_unique(array_merge((array) $settings->get($key, []), $values)));
+            sort($whitelist);
+            $settings->set($key, $whitelist);
+        }
     }
 
     public function getConfigForm(PhpRenderer $view)
