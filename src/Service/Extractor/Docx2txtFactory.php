@@ -3,7 +3,7 @@ namespace ExtractText\Service\Extractor;
 
 use ExtractText\Extractor\Docx2txt;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class Docx2txtFactory implements FactoryInterface
 {

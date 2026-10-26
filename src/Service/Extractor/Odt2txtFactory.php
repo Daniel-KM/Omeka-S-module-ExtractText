@@ -3,7 +3,7 @@ namespace ExtractText\Service\Extractor;
 
 use ExtractText\Extractor\Odt2txt;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class Odt2txtFactory implements FactoryInterface
 {

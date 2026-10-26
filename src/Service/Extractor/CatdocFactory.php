@@ -3,7 +3,7 @@ namespace ExtractText\Service\Extractor;
 
 use ExtractText\Extractor\Catdoc;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class CatdocFactory implements FactoryInterface
 {
