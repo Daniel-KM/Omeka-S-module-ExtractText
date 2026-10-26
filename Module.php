@@ -20,11 +20,11 @@ use Laminas\View\Renderer\PhpRenderer;
 class Module extends AbstractModule
 {
     /**
-     * Text property cache
+     * Text property id cache
      *
-     * @var Omeka\Entity\Property|false
+     * @var int|false
      */
-    protected $textProperty;
+    protected $textPropertyId;
 
     public function getConfig()
     {
@@ -393,27 +393,33 @@ class Module extends AbstractModule
     }
 
     /**
-     * Get the text property, caching on first pass.
+     * Get the text property, caching its id on first pass.
+     *
+     * The entity itself is not cached: the entity manager may be cleared, for
+     * example between the chunks of a batch update, so a cached entity would be
+     * detached and different from the property of the values, so the existing
+     * text values would not be found and a new one would be added each time.
      *
      * @return Omeka\Entity\Property|false
      */
     public function getTextProperty()
     {
-        if (isset($this->textProperty)) {
-            return $this->textProperty;
-        }
         $entityManager = $this->getServiceLocator()->get('Omeka\EntityManager');
-        $textProperty = $entityManager->createQuery('
-            SELECT p FROM Omeka\Entity\Property p
-            JOIN p.vocabulary v
-            WHERE p.localName = :localName
-            AND v.namespaceUri = :namespaceUri
-        ')->setParameters([
-            'localName' => 'extracted_text',
-            'namespaceUri' => 'http://omeka.org/s/vocabs/o-module-extracttext#',
-        ])->getOneOrNullResult();
-        $this->textProperty = (null === $textProperty) ? false : $textProperty;
-        return $this->textProperty;
+        if (!isset($this->textPropertyId)) {
+            $textPropertyId = $entityManager->createQuery('
+                SELECT p.id FROM Omeka\Entity\Property p
+                JOIN p.vocabulary v
+                WHERE p.localName = :localName
+                AND v.namespaceUri = :namespaceUri
+            ')->setParameters([
+                'localName' => 'extracted_text',
+                'namespaceUri' => 'http://omeka.org/s/vocabs/o-module-extracttext#',
+            ])->getOneOrNullResult(\Doctrine\ORM\AbstractQuery::HYDRATE_SINGLE_SCALAR);
+            $this->textPropertyId = $textPropertyId ? (int) $textPropertyId : false;
+        }
+        return $this->textPropertyId
+            ? $entityManager->getReference(\Omeka\Entity\Property::class, $this->textPropertyId)
+            : false;
     }
 
     /**
