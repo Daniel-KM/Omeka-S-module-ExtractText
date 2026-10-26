@@ -426,7 +426,7 @@ class Module extends AbstractModule
      * detached and different from the property of the values, so the existing
      * text values would not be found and a new one would be added each time.
      *
-     * @return Omeka\Entity\Property|false
+     * @return \Omeka\Entity\Property|false
      */
     public function getTextProperty()
     {
