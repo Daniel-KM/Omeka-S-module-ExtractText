@@ -44,6 +44,10 @@ Used to extract text from ODT files. Requires [odt2txt](https://linux.die.net/ma
 
 Used to extract text from PDF files. Requires [pdftotext](https://linux.die.net/man/1/pdftotext), a part of the `poppler-utils` package.
 
+### subtitle
+
+Used to extract text from subtitles (VTT and SRT files), without the timings. No requirements.
+
 ### tesseract
 
 Used to extract text from image files (OCR). Requires [tesseract](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html).
@@ -56,7 +60,9 @@ Used to extract text from image files (OCR). Requires [tesseract](https://tesser
 - ODT (application/vnd.oasis.opendocument.text)
 - PDF (application/pdf)
 - RTF (application/rtf)
+- SRT (application/x-subrip)
 - TXT (text/plain)
+- VTT (text/vtt)
 - XML (application/xml)
 
 Images files are supported by tesseract if compiled with the [required libraries](https://tesseract-ocr.github.io/tessdoc/InputFormats.html):
@@ -69,7 +75,7 @@ Images files are supported by tesseract if compiled with the [required libraries
 - TIFF (image/tiff)
 - WEBP (image/webp)
 
-Note that some file extensions or media types may be disallowed in your global settings.
+Note that some file extensions or media types may be disallowed in your global settings. The subtitles (vtt and srt) are allowed when the module is installed.
 
 # Copyright
 
