@@ -27,6 +27,7 @@ return [
         ],
         'invokables' => [
             'filegetcontents' => ExtractText\Extractor\Filegetcontents::class,
+            'subtitle' => ExtractText\Extractor\Subtitle::class,
             'domdocument' => ExtractText\Extractor\Domdocument::class,
         ],
         'aliases' => [
@@ -38,6 +39,8 @@ return [
             'text/html' => 'lynx',
             'text/vnd.hocr+html' => 'lynx',
             'text/plain' => 'filegetcontents',
+            'text/vtt' => 'subtitle',
+            'application/x-subrip' => 'subtitle',
             'text/xml' => 'domdocument',
             'application/xml' => 'domdocument',
             'application/tei+xml' => 'domdocument',
