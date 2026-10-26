@@ -36,6 +36,7 @@ return [
             'application/vnd.oasis.opendocument.text' => 'odt2txt',
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'docx2txt',
             'text/html' => 'lynx',
+            'text/vnd.hocr+html' => 'lynx',
             'text/plain' => 'filegetcontents',
             'text/xml' => 'domdocument',
             'application/xml' => 'domdocument',
