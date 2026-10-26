@@ -26,6 +26,11 @@ class Xml implements ExtractorInterface
         $this->logger = $logger;
     }
 
+    public function getName()
+    {
+        return 'xml';
+    }
+
     public function isAvailable()
     {
         // The extensions are enabled by default, but a check is done.
