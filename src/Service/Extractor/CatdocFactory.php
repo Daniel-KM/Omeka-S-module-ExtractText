@@ -3,11 +3,11 @@ namespace ExtractText\Service\Extractor;
 
 use ExtractText\Extractor\Catdoc;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class CatdocFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $services, $requestedName, array $options = null)
+    public function __invoke(ContainerInterface $services, $requestedName, ?array $options = null)
     {
         return new Catdoc($services->get('Omeka\Cli'));
     }
