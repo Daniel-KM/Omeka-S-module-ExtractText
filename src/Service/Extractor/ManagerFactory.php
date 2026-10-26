@@ -2,8 +2,8 @@
 namespace ExtractText\Service\Extractor;
 
 use ExtractText\Extractor\Manager;
-use Interop\Container\ContainerInterface;
 use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class ManagerFactory implements FactoryInterface
 {

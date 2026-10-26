@@ -3,7 +3,7 @@ namespace ExtractText\Service\Extractor;
 
 use ExtractText\Extractor\Lynx;
 use Laminas\ServiceManager\Factory\FactoryInterface;
-use Interop\Container\ContainerInterface;
+use Psr\Container\ContainerInterface;
 
 class LynxFactory implements FactoryInterface
 {
