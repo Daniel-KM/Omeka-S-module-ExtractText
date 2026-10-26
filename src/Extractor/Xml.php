@@ -210,7 +210,7 @@ class Xml implements ExtractorInterface
         try {
             $domXml = new DOMDocument();
             @$domXml->load($filePath);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $message = new Message(
                 'The file "%s" is not a valid xml or its encoding is different from the one set in the xml root tag: %s.', // @translate
                 basename($filePath), $e
